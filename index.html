@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Филиппов Рудольф | Операционные системы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-title {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-subtitle {
+            font-size: 1.2em;
+            color: #4a5568;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2d3748;
+            font-size: 1.1em;
+        }
+
+        .about-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .photo-container {
+            text-align: center;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            max-width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5em;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid white;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-card h3 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            display: inline-block;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            margin-bottom: 10px;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h4 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .experience-item h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .date {
+            color: #667eea;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+
+        .accomplishment-list {
+            list-style: none;
+        }
+
+        .accomplishment-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .accomplishment-list li:before {
+            content: "🏆";
+            position: absolute;
+            left: 0;
+        }
+
+        .week-post {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .markdown-post {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .markdown-post code {
+            background: rgba(0,0,0,0.2);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        .git-section {
+            margin-top: 30px;
+        }
+
+        .git-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .git-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .git-card h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .command-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .command-item {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9em;
+        }
+
+        .lab-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            flex: 1 1 auto;
+            min-width: 120px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .tab-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-shadow: none;
+        }
+
+        .lab-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+
+        .lab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .lab-header h2 {
+            font-size: 2em;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .lab-header .release-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .content-section {
+            background: #f8fafd;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .content-section h3 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            display: inline-block;
+        }
+
+        .links-list {
+            list-style: none;
+        }
+
+        .links-list li {
+            margin-bottom: 15px;
+        }
+
+        .video-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .video-link {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 auto;
+            min-width: 140px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .video-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .video-link.rutube {
+            border-left: 4px solid #0077ff;
+        }
+
+        .video-link.vk {
+            border-left: 4px solid #0077ff;
+        }
+
+        .playlist-link {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .file-link {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-decoration: none;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .file-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .file-format {
+            font-size: 0.8em;
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .repo-link {
+            background: #f8fafd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px dashed #667eea;
+        }
+
+        .repo-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .profile-title { font-size: 2em; }
+            .content-grid { grid-template-columns: 1fr; }
+            .tab-button { padding: 12px 20px; font-size: 1em; }
+            .lab-header { flex-direction: column; gap: 15px; text-align: center; }
+            .video-links { flex-direction: column; }
+            .about-grid { grid-template-columns: 1fr; }
+            .git-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <h1 class="profile-title">Филиппов Рудольф Павлович</h1>
+            <div class="profile-subtitle">Личное портфолио по предмету "Операционные системы"</div>
+            <div class="profile-info">
+                <div class="info-item"><i>👥</i> Группа: НБИбд-02-25</div>
+                <div class="info-item"><i>📅</i> Учебный год: 2025-2026</div>
+                <div class="info-item"><i>🎓</i> Студенческий №: 1132250455</div>
+                <div class="info-item"><i>🔑</i> Логин: rpfilippov</div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <div class="about-grid">
+                <div class="photo-container">
+                    <div class="photo-placeholder">👤</div>
+                    <p style="margin-top: 10px; color: #4a5568;">Фото владельца</p>
+                </div>
+                <div>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3>📋 Краткая биография</h3>
+                            <ul>
+                                <li><i>👤</i> Филиппов Рудольф Павлович</li>
+                                <li><i>💼</i> Роль: Студент 1 курса</li>
+                                <li><i>⭐</i> Навыки: HTML, CSS, основы JavaScript, работа с Git, создание презентаций, подготовка отчетов, видеомонтаж</li>
+                                <li><i>🎯</i> Цель: Стать специалистом в области бизнес-информатики</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🎯 Интересы</h3>
+                            <ul>
+                                <li><i>💻</i> Программирование</li>
+                                <li><i>🌐</i> Веб-разработка</li>
+                                <li><i>⚙️</i> Технологии</li>
+                                <li><i>📚</i> Обучение</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🎓 Образование</h3>
+                            <ul>
+                                <li><i>🏛️</i> Учебное заведение: РУДН</li>
+                                <li><i>📘</i> Направление: Бизнес-информатика</li>
+                                <li><i>📅</i> Годы обучения: 2025-2029</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><h4>9+</h4><p>Лабораторных работ</p></div>
+                <div class="stat-card"><h4>3</h4><p>Индивидуальных проекта</p></div>
+                <div class="stat-card"><h4>100%</h4><p>Выполненных заданий</p></div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h3>💪 Навыки (Skills)</h3>
+                <div class="skills-container">
+                    <span class="skill-badge">HTML5</span>
+                    <span class="skill-badge">CSS3</span>
+                    <span class="skill-badge">JavaScript (базовый)</span>
+                    <span class="skill-badge">Git & GitHub</span>
+                    <span class="skill-badge">Markdown</span>
+                    <span class="skill-badge">LaTeX (начальный)</span>
+                    <span class="skill-badge">Видеомонтаж</span>
+                    <span class="skill-badge">Создание презентаций</span>
+                    <span class="skill-badge">Работа с отчетами</span>
+                    <span class="skill-badge">Адаптивная верстка</span>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h3>📌 Опыт (Experience)</h3>
+                <div class="experience-item"><h4>Ведение портфолио на GitHub</h4><div class="date">Сентябрь 2025 — настоящее время</div><p>Создание и поддержка личного сайта-портфолио с лабораторными работами и проектами по операционным системам.</p></div>
+                <div class="experience-item"><h4>Работа с системой контроля версий Git</h4><div class="date">2025 — настоящее время</div><p>Опыт работы с репозиториями, ветками, слиянием изменений, публикацией релизов.</p></div>
+                <div class="experience-item"><h4>Создание видео-скринкастов</h4><div class="date">2025 — настоящее время</div><p>Запись и публикация обучающих видео на платформах Rutube и VK Video.</p></div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h3>🏆 Достижения (Accomplishments)</h3>
+                <ul class="accomplishment-list">
+                    <li>Успешное выполнение 9 лабораторных работ по операционным системам</li>
+                    <li>Реализация 3 индивидуальных проектов с полной документацией</li>
+                    <li>Публикация более 30 видео-скринкастов на Rutube и VK</li>
+                    <li>Создание полноценного сайта-портфолио с нуля</li>
+                    <li>Освоение Markdown и основ LaTeX для оформления отчетов</li>
+                </ul>
+            </div>
+
+            <div class="week-post">
+                <h4>📢 Пост за прошедшую неделю (07.04 - 13.04.2026)</h4>
+                <p><strong>Изученные темы:</strong> Завершение лабораторных работ №7-9, выполнение индивидуального проекта №3, основы языка разметки Markdown.</p>
+                <p><strong>Выполненные задания:</strong> Лабораторные работы №7, №8, №9, Индивидуальный проект №3, подготовка презентаций и отчетов в Markdown.</p>
+                <p><strong>Полученные навыки:</strong> Работа с приватными видео на Rutube, оформление документации в Markdown, структурирование портфолио.</p>
+            </div>
+
+            <div class="markdown-post">
+                <h4>📝 Язык разметки Markdown</h4>
+                <p><strong>Markdown</strong> — это легковесный язык разметки, который позволяет форматировать текст с помощью простых символов. Он был создан Джоном Грубером в 2004 году с целью сделать написание текста для веба максимально простым и читаемым.</p>
+                <br>
+                <p><strong>Основные возможности Markdown:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Заголовки</strong> — обозначаются символами <code>#</code> (от 1 до 6 уровней)</li>
+                    <li><strong>Выделение текста</strong> — <code>*курсив*</code> и <code>**жирный**</code></li>
+                    <li><strong>Списки</strong> — нумерованные (<code>1.</code>) и маркированные (<code>-</code>)</li>
+                    <li><strong>Ссылки</strong> — <code>[текст](URL)</code></li>
+                    <li><strong>Изображения</strong> — <code>![alt](URL)</code></li>
+                    <li><strong>Код</strong> — <code>`код`</code> для строки или ```блок кода```</li>
+                    <li><strong>Таблицы</strong> — создаются с помощью вертикальных линий и дефисов</li>
+                </ul>
+                <br>
+                <p><strong>Где используется Markdown?</strong> GitHub, Telegram, Discord, Reddit, Notion, Jupyter Notebook, многие блоги и CMS. Это стандарт для написания документации в IT-сфере.</p>
+                <br>
+                <p><strong>Преимущества Markdown:</strong> простота изучения, читаемость даже в сыром виде, конвертация в HTML/PDF, поддержка на всех платформах.</p>
+            </div>
+
+            <div class="git-section">
+                <h3 style="color: #2d3748; margin-bottom: 20px;">📦 Git: основы работы</h3>
+                <div class="git-grid">
+                    <div class="git-card"><h4>🔧 Основные возможности</h4><ul><li>✓ Контроль версий файлов</li><li>✓ Работа с ветками (branch)</li><li>✓ Слияние изменений (merge)</li><li>✓ Совместная работа</li><li>✓ Откат к предыдущим версиям</li></ul></div>
+                    <div class="git-card"><h4>📝 Основные команды</h4><div class="command-list"><span class="command-item">git init</span><span class="command-item">git add</span><span class="command-item">git commit</span><span class="command-item">git push</span><span class="command-item">git pull</span><span class="command-item">git clone</span><span class="command-item">git branch</span><span class="command-item">git merge</span></div></div>
+                    <div class="git-card"><h4>✨ Преимущества</h4><ul><li>👥 Удобная работа в команде</li><li>📜 Сохранение истории изменений</li><li>↩️ Возможность отката к предыдущей версии</li><li>🌐 Удаленная работа</li></ul></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lab-tabs">
+            <button class="tab-button active" onclick="showLab(1)">Лаб 1</button>
+            <button class="tab-button" onclick="showLab(2)">Лаб 2</button>
+            <button class="tab-button" onclick="showLab(3)">Лаб 3</button>
+            <button class="tab-button" onclick="showLab(4)">Лаб 4</button>
+            <button class="tab-button" onclick="showLab(5)">Лаб 5</button>
+            <button class="tab-button" onclick="showLab(6)">Лаб 6</button>
+            <button class="tab-button" onclick="showLab(7)">Лаб 7</button>
+            <button class="tab-button" onclick="showLab(8)">Лаб 8</button>
+            <button class="tab-button" onclick="showLab(9)">Лаб 9</button>
+            <button class="tab-button" onclick="showLab(10)">Проект 1</button>
+            <button class="tab-button" onclick="showLab(11)">Проект 2</button>
+            <button class="tab-button" onclick="showLab(12)">Проект 3</button>
+        </div>
+
+        <!-- LAB 1 -->
+        <div id="lab1" class="lab-content active">
+            <div class="lab-header"><h2>Лабораторная работа №1</h2><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26" class="release-link" target="_blank">🔗 Релиз Lab1-24.02.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1502949" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/a0f4befff99b6f3d467a82b156109c6c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239017?sh=4" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/4fb982f06592ad39cb20b24fda9e48dc/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_1/video-236382434_456239018?linked=1" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/2850ddfedf69ff83c8b69d1af59f261c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_1/video-236382434_456239019?linked=1" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/6dd8509e0fdc6c89cccf59edb281bafb/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_1/video-236382434_456239020?linked=1" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/reportlab1.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/reportlab1DOCX.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/reportlab1PDF.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/presentationLab1.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/presentationlab1.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab1-24.02.26/blob/main/presentation.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 2 -->
+        <div id="lab2" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №2</h2><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26" class="release-link" target="_blank">🔗 Релиз Lab2-27.02.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1509952" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_2" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/32a945528a454ab5e709e95f184b080c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_2/video-236382434_456239021?linked=1" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/998de487ef87e806fd14e116bbb1549f/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_2/video-236382434_456239022?linked=1" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/679cc60c9528d2b08c61f6700e27f031/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_2/video-236382434_456239023?linked=1" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/c7d40b84f0efa4b8cfca7e407eb2c9dd/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_2/video-236382434_456239024?linked=1" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/reportlab2.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/reportlab2.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/reportlab2.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/presentationLab2.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/presentationLab2.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab2-27.02.26/blob/main/presentationlab2.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 3 -->
+        <div id="lab3" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №3</h2><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026" class="release-link" target="_blank">🔗 Релиз Lab3-03.03.2026</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1515350" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_3" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/cb3100e30cb5d1463131a70e553e1f3c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239026?sh=4" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/cdc3711a4f6e6e67ec4c700aec2c40b7/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239030" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/246360c86d52855002b2116ca20d4892/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239031" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/c59ace8472075e2d6c78383a340b4bf4/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239032" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/reportlab3.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/perortlab3.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/reportlab3.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/presentationlab3.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/presentationlab3.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab3---03.03.2026/blob/main/presentationlab3.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 4 -->
+        <div id="lab4" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №4</h2><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026" class="release-link" target="_blank">🔗 Релиз Lab4-04.03.2026</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1516952" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_4/video-236382434_456239036?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/16e7b3baa48fa098798c2152c419e25a/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239033" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/d3080361458d3329a59b27016ec3d1ff/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239034" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/3914f2fde3ccdf92517d0d5a6893281b/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239035" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/d7653a4509b75472ec9a0706ffb78fdf/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239036" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/reportlab4.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/reportlab4.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/reportlab4.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/presentationlab4.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/presentationlab4.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab4-04.03.2026/blob/main/presentationlab4.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 5 -->
+        <div id="lab5" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №5</h2><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26" class="release-link" target="_blank">🔗 Релиз Lab5-14.03.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1533170" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_6/video-236382434_456239045?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/6ec4927b36ebeb5d096659d4255d6e8b/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239041" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/d49053873017bb21cedd07e3294a7cd1/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239043" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/4c737229edfdfecea4f0c1bb3ec654c2/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239044" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/119884b33fdb3cfba4b5b9c71a28d057/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239045" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/reportlab5.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/reportlab5.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/reportlab5.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/presentationlab5.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/presentationlab5.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab5-14.03.26/blob/main/presentationlab5.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 6 -->
+        <div id="lab6" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №6</h2><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26" class="release-link" target="_blank">🔗 Релиз Lab6-18.03.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1540249" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_7" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/4c862cc709c7243e822cba2db5203420/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239047" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/d95463251588ace87eaa4f8272156f01/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239048" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/dc46a72e22abca7eb5fdb30f37e0e69c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239049" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/0f72549161365e05323dd38fff7c7e1b/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239050" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/reprotlab6.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/reportlab6.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/reportlab6.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/presentatiomlab6.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/presentationlab6.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab6-18.03.26/blob/main/presentationlab6.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 7 -->
+        <div id="lab7" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №7</h2><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26" class="release-link" target="_blank">🔗 Релиз Lab7-27.03.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1556423" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_9" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/private/911dba66c62be38d79b7a3abfea8a168/?p=gjIWUW4Nl48XDL_rJtJfqw" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239055" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/4b3ab1b7edeb4eddfcd17c90f81a2b2d/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239056" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/private/b520c1caa73683a5e061cb3e36f8180d/?p=dx8PxqMs1tGPDkdCpcTZIw" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239057" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/private/bddfa8b8fab32fd520bc6345019e50d3/?p=_3L0JlirdN0PEQuNVY_FKQ" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239058" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/reportlab7.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/reportlab7.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/reprotlab7.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/presentationlab7.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/presentationlab7.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab7-27.03.26/blob/main/presentationlab7.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 8 -->
+        <div id="lab8" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №8</h2><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26" class="release-link" target="_blank">🔗 Релиз Lab8-03.04.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1568469" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_10/video-236382434_456239062?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/private/d059e89b3b919ab96497d5a37dd5ba02/?p=c2XP7kN-9CvxqlrgEIzVQA" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239059" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/private/9593beced43203270cc2883fb5de63c8/?p=OUWZ5jQFhfQugDrj57AmSQ" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239060" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/private/958e4540394163010ae8e4ddda22a624/?p=Bstd-Q2dOLBoEsvbZrMbEg" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239061" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/private/b04156ee3bee3afe1f1b23ac32e0de9e/?p=tigqZgTXi75j88ClRUeBeQ" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239062" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/reportlab8.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/reportlab8.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/reportlab8.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/presentationlab8.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/presentationlab8.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab8-03.04.26/blob/main/presentationlan8.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- LAB 9 -->
+        <div id="lab9" class="lab-content">
+            <div class="lab-header"><h2>Лабораторная работа №9</h2><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26" class="release-link" target="_blank">🔗 Релиз Lab9-08.04.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1515350" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_3" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/cb3100e30cb5d1463131a70e553e1f3c/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239026?sh=4" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/cdc3711a4f6e6e67ec4c700aec2c40b7/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239030" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/246360c86d52855002b2116ca20d4892/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239031" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/c59ace8472075e2d6c78383a340b4bf4/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239032" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/reportlab9.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/reportlab9.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/reportlab9.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/presentationlab9.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/presentationlab9.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/Lab9-08.04.26/blob/main/presentationlab9.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- PROJECT 1 -->
+        <div id="lab10" class="lab-content">
+            <div class="lab-header"><h2>📁 Индивидуальный проект №1</h2><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026" class="release-link" target="_blank">🔗 Релиз project-1-06.03.2026</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1520474" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_5/video-236382434_456239037?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/6c158d85fc73c64ea0c80d595d1f44e7/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239037" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/cdc3711a4f6e6e67ec4c700aec2c40b7/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239034" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/bdd6d7e8523f41e13d59ba3028361635/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239039" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/5327f76bf57bdcaaa7cce99434392589/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239040" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/reportproject1.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/reportproject1.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/reportproject1.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/presentationproject1.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/presentationproject1.pdf" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/project-1-06.03.2026/blob/main/presentationproject1.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div id="lab11" class="lab-content">
+            <div class="lab-header"><h2>📁 Индивидуальный проект №2</h2><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26" class="release-link" target="_blank">🔗 Релиз project2-20.03.26</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1542585" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_8/video-236382434_456239054?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/private/3c34412e6d0d3fdbc1cf0a54f144afae/?p=zvx10SYj7qfyEhh0aiB4-g" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239051" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/private/53dde2d35a1d935744079b10eeee8737/?p=rD0lT9oPQ1hrtUTyDcEQrw" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239052" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/private/a4d9256e1039232b41eb53a61ae9ef11/?p=gUSL8hNm0V4Hln1gbud5ng" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239053" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/private/f509cdb58642613d26fd5b4d11631641/?p=ihslrVEtCH-VOh9FchcaXg" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239054" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/reportproject2.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/reportproject2.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/reportproject2.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/presentationproject2.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/presentationproject2.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/project2-20.03.26/blob/main/presentationproject2.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <!-- PROJECT 3 (обновленные ссылки) -->
+        <div id="lab12" class="lab-content">
+            <div class="lab-header"><h2>📁 Индивидуальный проект №3</h2><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026" class="release-link" target="_blank">🔗 Релиз project-3-09.04.2026</a></div>
+            <div style="margin-bottom: 25px;"><h3>📺 Плейлисты</h3><div style="display: flex; gap: 15px;"><a href="https://rutube.ru/plst/1533170" class="playlist-link" target="_blank">🎬 Rutube</a><a href="https://vkvideo.ru/playlist/-236382434_6/video-236382434_456239045?linked=1" class="playlist-link" target="_blank">🎬 VK</a></div></div>
+            <div class="content-grid"><div class="content-section"><h3>🎥 Скринкасты</h3><ul class="links-list"><li><div>Выполнение:</div><div class="video-links"><a href="https://rutube.ru/video/6ec4927b36ebeb5d096659d4255d6e8b/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239041" class="video-link vk">📹 VK</a></div></li><li><div>Защита презентации:</div><div class="video-links"><a href="https://rutube.ru/video/d49053873017bb21cedd07e3294a7cd1/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239043" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка отчета:</div><div class="video-links"><a href="https://rutube.ru/video/4c737229edfdfecea4f0c1bb3ec654c2/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239044" class="video-link vk">📹 VK</a></div></li><li><div>Подготовка презентации:</div><div class="video-links"><a href="https://rutube.ru/video/119884b33fdb3cfba4b5b9c71a28d057/" class="video-link rutube">📹 Rutube</a><a href="https://vkvideo.ru/video-236382434_456239045" class="video-link vk">📹 VK</a></div></li></ul></div><div class="content-section"><h3>📄 Отчеты</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/reportproject3.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/reportproject3.doc" class="file-link"><span>📄 Word</span><span class="file-format">.doc</span></a><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/reportproject3.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a></div></div><div class="content-section"><h3>📊 Презентации</h3><div class="files-grid"><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/presentationproject3.pdf" class="file-link"><span>📑 PDF</span><span class="file-format">.pdf</span></a><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/presentationproject3.html" class="file-link"><span>🌐 HTML</span><span class="file-format">.html</span></a><a href="https://github.com/rpfilippovdk3n55/project-3-09.04.2026/blob/main/presentationproject3.md" class="file-link"><span>📝 Markdown</span><span class="file-format">.md</span></a></div></div></div>
+            <div class="repo-link"><a href="https://github.com/rpfilippovdk3n55" target="_blank">📦 Весь репозиторий на GitHub →</a></div>
+        </div>
+
+        <div class="footer">Личное портфолио студента | Операционные системы | 2025-2026</div>
+    </div>
+
+    <script>
+        function showLab(labNumber) {
+            for (let i = 1; i <= 12; i++) {
+                const el = document.getElementById('lab' + i);
+                if (el) el.classList.remove('active');
+            }
+            const selected = document.getElementById('lab' + labNumber);
+            if (selected) selected.classList.add('active');
+            const buttons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            if (buttons[labNumber - 1]) buttons[labNumber - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
